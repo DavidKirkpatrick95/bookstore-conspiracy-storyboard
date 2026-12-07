@@ -36,6 +36,15 @@
   .frame iframe { width:100%; height:100%; border:0; border-radius:8px; }
   .play { background:var(--red); color:#fff; border:0; border-radius:8px; padding:10px 12px; font-size:.92em; font-weight:700; cursor:pointer; }
   .sub a { color:var(--blue); }
+  .pbody .play { margin-top:14px; width:100%; }
+  .rundown { background:var(--card); border:1px solid var(--blue); border-radius:12px; padding:22px; margin-top:20px; }
+  .rhead { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .rhead h3 { font-size:1.3em; }
+  .close { background:none; border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:8px 14px; cursor:pointer; }
+  .rshot { border-top:1px solid var(--line); margin-top:18px; padding-top:16px; }
+  .rshot h3 { font-size:1.15em; margin:2px 0 6px; }
+  .row { margin-bottom:10px; }
+  .cue { color:var(--dim); font-size:.9em; font-style:italic; margin:8px 0 6px; }
   .wear { font-size:.9em; }
   .wear b { color:var(--blue); }
   .plain { margin:8px 0 0 20px; }
@@ -51,6 +60,8 @@
 
   <h2>Cast</h2>
   <div class="cast" id="cast"></div>
+
+  <div id="rundown" class="rundown" hidden></div>
 
   <h2>Locations</h2>
   <div class="cast">
@@ -77,60 +88,60 @@
 
 <script>
 const cast = [
-  { role:"MAC", actor:"John Sentell", photo:"photos/john-sentell.jpg",
+  { key:"MAC", role:"MAC", actor:"John Sentell", photo:"photos/john-sentell.jpg",
     demeanor:"Wound tight from the first frame. He bursts in mid panic and stays loud, fast and breathless. He is the one who reacts: every reveal from Charlie hits him like news of a death. He calms down only when he gets to pitch the plan, and by the sponsor read he is a confident salesman.",
     wear:"Office clothes that started the day neat: button-up shirt, tie pulled loose, dark trousers. Shirt half untucked, a little sweaty." },
-  { role:"CHARLIE", actor:"David", photo:"photos/david.jpg",
+  { key:"CHARLIE", role:"CHARLIE", actor:"David", photo:"photos/david.jpg",
     demeanor:"Has not slept. Dead certain, proud of his detective work, building speed with every sentence. He jabs at the board, never doubts himself, and delivers the worst news (the bookstore is already gone) as if it were good news.",
     wear:"Rumpled short-sleeve shirt and loose tie, sleeves and collar a mess, coffee in one hand, a marker or papers in the other. Looks like he has lived in this room for days." },
-  { role:"CAROL, from HR", actor:"Mary Molidor", photo:"photos/mary.jpg",
+  { key:"CAROL", role:"CAROL, from HR", actor:"Mary Molidor", photo:"photos/mary.jpg",
     demeanor:"In the b-roll: warm, flirty and a little too pleased with herself around Sam, then caught. In the call to action: bright, direct and trustworthy, speaking straight to camera.",
     wear:"HR office wear: blazer over a plain blouse, trousers or a skirt, hair neat, a lanyard or badge. Same outfit in the b-roll and the call to action." },
-  { role:"SAM ALTMAN", actor:"Dima Piskun", photo:"photos/dima-piskun.jpg",
+  { key:"SAM", role:"SAM ALTMAN", actor:"Dima Piskun", photo:"photos/dima-piskun.jpg",
     demeanor:"Never speaks. A cartoon villain seen only in b-roll: sneaking between shelves, photographing books, glancing over his shoulder, then laughing far too hard. Smug and charming when he flirts with Carol.",
     wear:"Tech founder plain: grey crewneck sweater or plain tee, jeans, clean sneakers. Phone always in hand, camera pointed at a book." }
 ];
 
 const scenes = [
-  { title:"The entrance", clip:[0,8], note:"Curiosity, fear, a situation. Emotionally charged statements. Barging through the door.",
+  { title:"The entrance", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"MAC": {"face": "Eyes wide, jaw tight, glancing back over your shoulder as if you were followed up the stairs.", "body": "Burst in at full speed, then pace. Hands in your hair, tugging your collar, never still.", "place": "Throw the door open, slam it and lean your back on it for a second. Walk straight past the wall without noticing it."}, "CHARLIE": {"what": "You are already in the room when Mac bursts in, working at the wall with your back to the door.", "face": "Absorbed in your papers. You do not look up at first, then give him one slow, unimpressed look.", "body": "Pinning a page to the wall, coffee in the other hand. His panic does not speed you up at all.", "place": "This is your room. Stay at the wall, with papers and mail piled on the desk beside you."}}, clip:[0,8], note:"Curiosity, fear, a situation. Emotionally charged statements. Barging through the door.",
     frame:"Mac throwing the door open, mid stride, already shouting.",
     wear:{ MAC:"Loose tie, shirt half untucked, out of breath." },
     beats:[ ["MAC","They're onto me, dude! Those guys are sharp as nails up there. You can't put anything past them! Oh, my God, dude, I'm freaking out. I am so stressed out. I feel like I'm having a panic attack!"] ] },
 
-  { title:"The big reveal", clip:[8,14], note:"Big reveal, curiosity element. Inside a house or office, not too far from the conspiracy theory board.",
+  { title:"The big reveal", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"CHARLIE": {"face": "Tired eyes that light up. Close to a grin, proud of what you found.", "body": "Turn from the wall, point at Mac with the marker hand and take a step toward him on each “stress”.", "place": "Plant yourself in front of the wall so it frames you."}, "MAC": {"what": "You stop mid pace and take in Charlie and the wall for the first time.", "face": "Still panting, panic giving way to confusion.", "body": "Freeze. Hands drop to your sides.", "place": "Stuck in the middle of the room, looking up at the wall."}}, clip:[8,14], note:"Big reveal, curiosity element. Inside a house or office, not too far from the conspiracy theory board.",
     frame:"Charlie in front of the board: papers, photos and red string behind him.",
     wear:{ CHARLIE:"Rumpled shirt, coffee in hand, standing at the board." },
     beats:[ ["CHARLIE","You want to talk about stress? You want to talk about stress, OK? I stumbled onto a major company conspiracy, Mac. How about that for stress?"] ] },
 
-  { title:"Surprise", clip:[14,16], note:"Surprise.",
+  { title:"Surprise", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"MAC": {"face": "Brow knotted, mouth open.", "body": "One step toward Charlie, palms up.", "place": "Your eyes go from Charlie to the wall and back."}, "CHARLIE": {"what": "You hold the moment and let the question hang.", "face": "Hold his stare, nodding slowly.", "body": "Completely still.", "place": "Stay in front of the wall."}}, clip:[14,16], note:"Surprise.",
     frame:"Close on Mac's face, stopped dead.",
     beats:[ ["MAC","What the hell are you talking about?"] ] },
 
-  { title:"More reveal", clip:[16,23], note:"More reveal.",
+  { title:"More reveal", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"CHARLIE": {"face": "Intense, eyes locked on Mac.", "body": "Grab a stack of papers and shove it into Mac's chest, then tap the top page twice on “Take a look at this”.", "place": "The stack comes off the piles on the desk."}, "MAC": {"face": "A flinch as the papers hit you, then horror as you read.", "body": "Catch the stack awkwardly and flip through the pages too fast to really read them.", "place": "Back up until you hit the edge of the desk or table."}}, clip:[16,23], note:"More reveal.",
     frame:"Charlie shoving a stack of papers at Mac.",
     beats:[
       ["CHARLIE","Our bookstore is being bled like a stuffed pig, Mac, and I got a paper trail to prove it. Check this out. Take a look at this!"],
       ["MAC","GEEZ, Charlie!"] ] },
 
-  { title:"The proof", clip:[23,29], frame:"Someone holding a phone up to a book and taking a photo of the page.",
+  { title:"The proof", loc:"The conspiracy room: the office with the wall of papers, photos and red string. Sam's part: The bookstore aisles (b-roll)", dir:{"CHARLIE": {"face": "Triumphant. You have him.", "body": "Slap a printed photo onto the wall, then jab it with a finger on every shouted phrase.", "place": "The photo of Sam goes in the centre of the wall. Everything else on it leads there."}, "MAC": {"what": "You study the photo Charlie has just slapped on the wall.", "face": "Squinting at the photo, disbelief arriving slowly.", "body": "Lean in close to the wall, the papers still clutched in your arms.", "place": "Nose almost touching the photo."}, "SAM": {"what": "Sam works his way down a shelf photographing book after book.", "face": "An innocent browsing face that drops into a sly look the moment you think nobody is watching.", "body": "Pull a book, open it, hold the phone over the page, snap, look over your shoulder, next book. Quick, like a shoplifter.", "place": "Work along one shelf and duck behind the end of it when someone passes."}}, clip:[23,29], frame:"Someone holding a phone up to a book and taking a photo of the page.",
     wear:{ "SAM":"Grey sweater, jeans, phone out, in the bookstore aisles." },
     beats:[
       ["CHARLIE","That, right there is the proof."],
       ["BROLL","Dima in the bookstore, taking photos of books."],
       ["CHARLIE","He is coming into our store, taking photos of our books, uploading it to HIS AI TRAINING MODELS and STEALING THE INTELLECTUAL PROPERTY OF AUTHORS!!!!"] ] },
 
-  { title:"The name", clip:[29,37], frame:"Grainy security camera view of the aisle, the same man in it again and again.",
+  { title:"The name", loc:"The conspiracy room: the office with the wall of papers, photos and red string. Sam's part: The bookstore aisles (b-roll)", dir:{"CHARLIE": {"face": "Obsessed, eyes wide. Say the name like a curse, louder each time.", "body": "Pace in front of the wall, tapping every picture of Sam, counting the sightings off on your fingers.", "place": "On “security cameras” hold up a printed camera still, or point at a monitor if the room has one."}, "MAC": {"what": "You watch Charlie spiral and start to worry about him more than about the conspiracy.", "face": "Now a little afraid of Charlie.", "body": "Edge backward, nodding to keep him calm.", "place": "Keep the desk between you and him."}, "SAM": {"what": "Sam looks straight up into the security camera, smiles, then laughs.", "face": "A slow, menacing smile right into the lens, then head thrown back, laughing hard and crazy.", "body": "Stand square to the camera, shoulders shaking with the laugh, holding a book up like a trophy. Go as big as you can.", "place": "Shot from high in a corner, as a security camera would see the aisle. Look up at it."}}, clip:[29,37], frame:"Grainy security camera view of the aisle, the same man in it again and again.",
     beats:[
       ["CHARLIE","Sam Altman. This name keeps coming up over and over again. Every day he keeps showing up in our bookstore! Sam Altman! Sam Altman! I look at our security cameras. I SEE SAM ALTMAN."],
       ["BROLL","More of Dima in the bookstore. Menacing facial expressions. Dima laughing hard and crazy."] ] },
 
-  { title:"Digging deeper", clip:[37,57], frame:"A world map on the board, pins and string running to bookstores everywhere.",
+  { title:"Digging deeper", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"CHARLIE": {"face": "Telling a detective story, hushed and conspiratorial, then real outrage on “Why us, specifically?!”", "body": "Act out the hunt, creeping as if stalking him. Sweep your whole arm across the map on “across the world”, then throw both hands up.", "place": "The world map on the wall. Trace the string from pin to pin with a finger."}, "MAC": {"what": "You try to keep up with the story.", "face": "Lips moving slightly as you try to follow.", "body": "Your head follows Charlie's finger across the map.", "place": "Standing beside him at the map."}}, clip:[37,57], frame:"A world map on the board, pins and string running to bookstores everywhere.",
     beats:[
       ["CHARLIE","So I say to myself I got to find this guy, I got to go up to our bookstore, I got to catch him in the act or he's never gonna get it. He is gonna keep coming back here. So I do some digging. Turns out..."],
       ["CHARLIE","SAM ALTMAN IS DOING THIS ACROSS THE WORLD. He just happens to hate our book store a lot."],
       ["CHARLIE","So I decided, Oh, shit, buddy, I got to dig a little deeper. Why us, specifically?! You gotta be kidding me!"] ] },
 
-  { title:"Carol from HR", clip:[57,82], frame:"Charlie's eye at a door left open a crack; through it, two people far too close together.",
+  { title:"Carol from HR", loc:"The conspiracy room: the office with the wall of papers, photos and red string. Carol and Sam's part: Carol's HR office, shot through the door left open a crack (b-roll)", dir:{"CHARLIE": {"face": "Enjoying the gossip. Drop to a whisper before the reveal, then shout it. “I think Carol turned him” is completely deadpan.", "body": "Mime the march, the knock, then the peek, one eye to an imaginary crack in a door.", "place": "Use the room's real door, or a cupboard door, to act out the peek."}, "MAC": {"face": "Scandalised at the reveal. Your own line is honest puzzlement, not a joke to you.", "body": "Hand over your mouth, leaning in for the gossip.", "place": "Close to Charlie, by the door."}, "CAROL": {"what": "First Sam flirts with you at your desk. Then the two of you are caught kissing, seen through the gap in the door.", "face": "Flirting: chin down, eyes up, holding back a smile. Caught: frozen, eyes wide.", "body": "Sit on the edge of your desk twirling your lanyard, touch his arm, pull him in by the sweater. When caught, spring apart and smooth your blazer.", "place": "Your desk in the HR office. The camera is outside, looking through the gap in the door."}, "SAM": {"what": "First you flirt with Carol at her desk. Then you are caught kissing her, seen through the gap in the door.", "face": "Smug and charming, eyebrows doing the work. When caught there is no shame at all, only a slow grin at the camera.", "body": "Lean on her desk with one hand, the phone finally put down. When caught, you do not move away.", "place": "Sit on her desk as if you own the office."}}, clip:[57,82], frame:"Charlie's eye at a door left open a crack; through it, two people far too close together.",
     wear:{ "CAROL":"Blazer, blouse, badge. At her desk in the HR office.", "SAM":"Same grey sweater, leaning on her desk." },
     beats:[
       ["CHARLIE","Come to find out. Sam was talking to Carol from HR."],
@@ -140,10 +151,10 @@ const scenes = [
       ["CHARLIE","I think Carol turned him."],
       ["CHARLIE","So I talk to Carol. She broke up with Sam 2 weeks ago. That's when this all started."] ] },
 
-  { title:"The plan", clip:[82,93], frame:"Mac with a hand up, taking over the board, drawing an arrow from Mary to Sam.",
+  { title:"The plan", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"MAC": {"face": "Suddenly calm, the man with the answer. Dead serious about a terrible idea.", "body": "A hand up to stop Charlie. Take the marker from him and draw an arrow from Mary's photo to Sam's.", "place": "Take over the wall. For the first time it is your wall."}, "CHARLIE": {"what": "You get interrupted and have to listen for once.", "face": "Annoyed to be cut off, then actually considering it.", "body": "Arms crossed, a sip of coffee.", "place": "Pushed to the side of your own wall."}}, clip:[82,93], frame:"Mac with a hand up, taking over the board, drawing an arrow from Mary to Sam.",
     beats:[ ["MAC","OK, Charlie, I'm gonna have to stop you right there. This is the plan. We need Mary get back with Sam. She needs to honey pot Sam. Those Chinese spies did it to Jensen at Nvidia, it can't be that crazy."] ] },
 
-  { title:"Already lost", clip:[93,109], frame:"Charlie calm with his coffee; Mac's face falling as it lands.",
+  { title:"Already lost", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"CHARLIE": {"face": "Serene, with a reassuring smile, as if this were good news.", "body": "Relaxed. Sit on the edge of the desk, sip the coffee, shrug.", "place": "On “a message in the mail” pull a letter from the mail pile and hold it up."}, "MAC": {"face": "Hope on “We're not?”, collapsing into devastation.", "body": "Shoulders drop and you slide down into a chair.", "place": "Sink into the chair at the table."}}, clip:[93,109], frame:"Charlie calm with his coffee; Mac's face falling as it lands.",
     beats:[
       ["CHARLIE","Well, calm down because here's one thing that's not gonna happen."],
       ["MAC","What?"],
@@ -153,7 +164,7 @@ const scenes = [
       ["MAC","We've lost the bookstore?"],
       ["CHARLIE","Yeah, about three days ago, we got a message in the mail."] ] },
 
-  { title:"The sponsor turn", clip:[109,123], frame:"Both turning to the camera; one talking, the other dancing behind him.",
+  { title:"The sponsor turn", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"MAC": {"face": "Despair flips into a bright idea, said to the camera. Then baffled by the dancing rule.", "body": "Stand, straighten your tie, turn to the lens. On “JUST DO IT” freeze, then start an awkward dance.", "place": "Move from the chair to a spot in front of the wall, facing the camera."}, "CHARLIE": {"face": "Businesslike and impatient, then barking the order.", "body": "Pour a coffee and push the cup into Mac's hand. Clap once on “JUST DO IT!!!”", "place": "The coffee pot and cups on the desk."}}, clip:[109,123], frame:"Both turning to the camera; one talking, the other dancing behind him.",
     beats:[
       ["MAC","If we've lost our jobs, that means we really need to make some brand deals. Should we announce the sponsor of this video?"],
       ["CHARLIE","Yes but settle down with another cup of coffee."],
@@ -162,7 +173,7 @@ const scenes = [
       ["MAC","Huh? What?"],
       ["CHARLIE","JUST DO IT!!!"] ] },
 
-  { title:"Call to action", note:"Whoever is not talking dances in the background.",
+  { title:"Call to action", loc:"The conspiracy room: the office with the wall of papers, photos and red string", dir:{"MAC": {"face": "A warm, confident salesman. Eyebrows up on the opening question.", "body": "Square to the camera, open hands, counting the three steps on your fingers. Whenever Carol is talking, dance behind her and commit to it fully.", "place": "In front of the wall, with a phone showing the app."}, "CAROL": {"face": "Bright and direct, with a friendly smile and steady eye contact with the lens.", "body": "Step in beside Mac, hold up the phone showing the app, point down on “Comment”. Whenever Mac is talking, dance behind him.", "place": "The same room, next to Mac with the wall behind you."}}, note:"Whoever is not talking dances in the background.",
     frame:"Mac and Carol side by side, straight to camera, the app on a phone between them.",
     wear:{ MAC:"Same outfit, tidied: shirt tucked, tie straightened, sleeves rolled.", "CAROL":"Same HR outfit, blazer on." },
     beats:[
@@ -187,9 +198,45 @@ cast.forEach(p => {
   if (p.photo) { const i = el("img"); i.src = p.photo; i.alt = p.actor; photo.append(i); } else { photo.textContent = "Photo to come"; }
   const body = el("div","pbody");
   body.append(el("div","role",p.role), el("div","actor",p.actor), el("div","label","Demeanor"), el("p","",p.demeanor), el("div","label","What to wear"), el("p","",p.wear));
+  const open = el("button","play","See my lines and shot list");
+  open.onclick = () => openRundown(p);
+  body.append(open);
   card.append(photo, body);
   castBox.append(card);
 });
+
+const rundown = document.getElementById("rundown");
+const row = (label, text) => { const r = el("div","row"); r.append(el("div","label",label), el("p","",text)); return r; };
+function openRundown(p) {
+  rundown.textContent = "";
+  rundown.hidden = false;
+  const head = el("div","rhead");
+  const close = el("button","close","Close");
+  close.onclick = () => { rundown.hidden = true; history.replaceState(null, "", location.pathname); };
+  head.append(el("h3","",p.role + ": my lines and shot list"), close);
+  rundown.append(head, el("p","sub",p.actor + ". Every shot you are in, in order."), row("How to play it", p.demeanor), row("What to wear", p.wear));
+  scenes.forEach((s, i) => {
+    const d = s.dir && s.dir[p.key];
+    if (!d) return;
+    const box = el("div","rshot");
+    box.append(el("div","num","SHOT " + (i + 1)), el("h3","",s.title), row("Where", s.loc));
+    let spoke = false;
+    s.beats.forEach(([who, text], j) => {
+      if (who !== p.key) return;
+      spoke = true;
+      const prev = s.beats.slice(0, j).reverse().find(b => b[0] !== "ONSCREEN");
+      if (prev && prev[0] !== p.key) box.append(el("div","cue",(prev[0] === "BROLL" ? "After the b-roll: " : "Your cue, " + prev[0] + ": ") + prev[1]));
+      const line = el("div","line");
+      line.append(el("div","who","YOUR LINE"), el("div","",text));
+      box.append(line);
+    });
+    if (!spoke) box.append(row("No lines in this shot", d.what));
+    box.append(row("Face", d.face), row("Body", d.body), row("The room, and how you use it", d.place));
+    rundown.append(box);
+  });
+  history.replaceState(null, "", "#" + p.key.toLowerCase());
+  rundown.scrollIntoView({ behavior:"smooth" });
+}
 
 const sceneBox = document.getElementById("scenes");
 scenes.forEach((s, i) => {
@@ -226,6 +273,9 @@ scenes.forEach((s, i) => {
   card.append(left, side);
   sceneBox.append(card);
 });
+
+const linked = cast.find(p => p.key.toLowerCase() === location.hash.slice(1).toLowerCase());
+if (linked) openRundown(linked);
 </script>
 </body>
 </html>
