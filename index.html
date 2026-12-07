@@ -45,6 +45,10 @@
   .rshot h3 { font-size:1.15em; margin:2px 0 6px; }
   .row { margin-bottom:10px; }
   .cue { color:var(--dim); font-size:.9em; font-style:italic; margin:8px 0 6px; }
+  .inspo { display:flex; gap:18px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; color:var(--ink); text-decoration:none; flex-wrap:wrap; }
+  .inspo img { width:280px; max-width:100%; border-radius:8px; display:block; }
+  .inspo b { display:block; margin-bottom:6px; }
+  .inspo .url { color:var(--blue); word-break:break-all; }
   .wear { font-size:.9em; }
   .wear b { color:var(--blue); }
   .plain { margin:8px 0 0 20px; }
@@ -84,6 +88,15 @@
 
   <h2>Scenes</h2>
   <div id="scenes"></div>
+
+  <h2>Video inspiration</h2>
+  <a class="inspo" href="https://www.youtube.com/watch?v=1NBfZcNU4O0" target="_blank" rel="noopener">
+    <img src="https://img.youtube.com/vi/1NBfZcNU4O0/hqdefault.jpg" alt="Thumbnail of the Pepe Silvia scene">
+    <span>
+      <b>The Pepe Silvia scene, It's Always Sunny in Philadelphia (FX Networks)</b>
+      <span class="url">https://www.youtube.com/watch?v=1NBfZcNU4O0</span>
+    </span>
+  </a>
 </div>
 
 <script>
