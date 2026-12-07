@@ -53,14 +53,28 @@
   .wear b { color:var(--blue); }
   .plain { margin:8px 0 0 20px; }
   .plain li { margin-bottom:6px; }
-  @media (max-width:760px) { .scene { grid-template-columns:1fr; } h1 { font-size:1.6em; } }
+  .photo:has(img) { padding:0; }
+  @media (max-width:760px) {
+    body { padding:18px 12px 60px; }
+    h1 { font-size:1.6em; }
+    h2 { margin:32px 0 12px; }
+    .scene { grid-template-columns:1fr; padding:16px; gap:16px; }
+    #cast { grid-template-columns:1fr 1fr; gap:10px; }
+    #cast .pbody { padding:10px 10px 12px; }
+    #cast .pbody .label, #cast .pbody p { display:none; }
+    #cast .actor { font-size:1em; margin-bottom:0; }
+    #cast .play { font-size:.85em; padding:10px 6px; margin-top:10px; }
+    .frame.empty { aspect-ratio:auto; }
+    .rundown { padding:16px; }
+    .inspo img { width:100%; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>The Bookstore Conspiracy</h1>
   <p class="sub">Shooting script, shot by shot, with what to wear. A parody sketch, then the ReadMaxxing call to action.</p>
-  <p class="sub">Based on the Pepe Silvia scene: <a href="https://www.youtube.com/watch?v=1NBfZcNU4O0">watch the original clip</a>. Each shot below has a button that plays its matching moment.</p>
+  <p class="sub">Based on the Pepe Silvia scene: <a href="https://www.youtube.com/watch?v=1NBfZcNU4O0">watch the original clip</a>. Each shot below has a button that plays its matching moment. The button on your cast card opens your own lines and shot list.</p>
 
   <h2>Cast</h2>
   <div class="cast" id="cast"></div>
@@ -266,10 +280,10 @@ scenes.forEach((s, i) => {
   });
   const side = el("div","side");
   const frame = el("div","frame");
-  if (s.image) { const im = el("img"); im.src = s.image; im.alt = s.frame; frame.append(im); } else { frame.textContent = "Picture: " + s.frame; }
+  if (s.image) { const im = el("img"); im.src = s.image; im.alt = s.frame; frame.append(im); } else { frame.textContent = "Picture: " + s.frame; frame.classList.add("empty"); }
   side.append(frame);
   if (s.clip) {
-    const b = el("button","play","Play this moment in the original (" + fmt(s.clip[0]) + " to " + fmt(s.clip[1]) + ")");
+    const b = el("button","play","Play the original, " + fmt(s.clip[0]) + " to " + fmt(s.clip[1]));
     b.onclick = () => {
       const f = el("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + VIDEO + "?start=" + s.clip[0] + "&end=" + s.clip[1] + "&autoplay=1&rel=0";
@@ -277,6 +291,7 @@ scenes.forEach((s, i) => {
       f.allowFullscreen = true;
       f.title = "Original scene, " + s.title;
       frame.textContent = "";
+      frame.classList.remove("empty");
       frame.style.padding = "0";
       frame.append(f);
     };
