@@ -33,6 +33,9 @@
   .side { display:flex; flex-direction:column; gap:12px; }
   .frame { aspect-ratio:16/10; border:2px dashed var(--line); border-radius:10px; background:#191b23; color:var(--dim); display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; font-size:.92em; }
   .frame img { width:100%; height:100%; object-fit:cover; border-radius:8px; }
+  .frame iframe { width:100%; height:100%; border:0; border-radius:8px; }
+  .play { background:var(--red); color:#fff; border:0; border-radius:8px; padding:10px 12px; font-size:.92em; font-weight:700; cursor:pointer; }
+  .sub a { color:var(--blue); }
   .wear { font-size:.9em; }
   .wear b { color:var(--blue); }
   .plain { margin:8px 0 0 20px; }
@@ -44,6 +47,7 @@
 <div class="wrap">
   <h1>The Bookstore Conspiracy</h1>
   <p class="sub">Shooting script, shot by shot, with what to wear. A parody sketch, then the ReadMaxxing call to action.</p>
+  <p class="sub">Based on the Pepe Silvia scene: <a href="https://www.youtube.com/watch?v=1NBfZcNU4O0">watch the original clip</a>. Each shot below has a button that plays its matching moment.</p>
 
   <h2>Cast</h2>
   <div class="cast" id="cast"></div>
@@ -88,45 +92,45 @@ const cast = [
 ];
 
 const scenes = [
-  { title:"The entrance", note:"Curiosity, fear, a situation. Emotionally charged statements. Barging through the door.",
+  { title:"The entrance", clip:[0,8], note:"Curiosity, fear, a situation. Emotionally charged statements. Barging through the door.",
     frame:"Mac throwing the door open, mid stride, already shouting.",
     wear:{ MAC:"Loose tie, shirt half untucked, out of breath." },
     beats:[ ["MAC","They're onto me, dude! Those guys are sharp as nails up there. You can't put anything past them! Oh, my God, dude, I'm freaking out. I am so stressed out. I feel like I'm having a panic attack!"] ] },
 
-  { title:"The big reveal", note:"Big reveal, curiosity element. Inside a house or office, not too far from the conspiracy theory board.",
+  { title:"The big reveal", clip:[8,14], note:"Big reveal, curiosity element. Inside a house or office, not too far from the conspiracy theory board.",
     frame:"Charlie in front of the board: papers, photos and red string behind him.",
     wear:{ CHARLIE:"Rumpled shirt, coffee in hand, standing at the board." },
     beats:[ ["CHARLIE","You want to talk about stress? You want to talk about stress, OK? I stumbled onto a major company conspiracy, Mac. How about that for stress?"] ] },
 
-  { title:"Surprise", note:"Surprise.",
+  { title:"Surprise", clip:[14,16], note:"Surprise.",
     frame:"Close on Mac's face, stopped dead.",
     beats:[ ["MAC","What the hell are you talking about?"] ] },
 
-  { title:"More reveal", note:"More reveal.",
+  { title:"More reveal", clip:[16,23], note:"More reveal.",
     frame:"Charlie shoving a stack of papers at Mac.",
     beats:[
       ["CHARLIE","Our bookstore is being bled like a stuffed pig, Mac, and I got a paper trail to prove it. Check this out. Take a look at this!"],
       ["MAC","GEEZ, Charlie!"] ] },
 
-  { title:"The proof", frame:"Someone holding a phone up to a book and taking a photo of the page.",
+  { title:"The proof", clip:[23,29], frame:"Someone holding a phone up to a book and taking a photo of the page.",
     wear:{ "SAM":"Grey sweater, jeans, phone out, in the bookstore aisles." },
     beats:[
       ["CHARLIE","That, right there is the proof."],
       ["BROLL","Dima in the bookstore, taking photos of books."],
       ["CHARLIE","He is coming into our store, taking photos of our books, uploading it to HIS AI TRAINING MODELS and STEALING THE INTELLECTUAL PROPERTY OF AUTHORS!!!!"] ] },
 
-  { title:"The name", frame:"Grainy security camera view of the aisle, the same man in it again and again.",
+  { title:"The name", clip:[29,37], frame:"Grainy security camera view of the aisle, the same man in it again and again.",
     beats:[
       ["CHARLIE","Sam Altman. This name keeps coming up over and over again. Every day he keeps showing up in our bookstore! Sam Altman! Sam Altman! I look at our security cameras. I SEE SAM ALTMAN."],
       ["BROLL","More of Dima in the bookstore. Menacing facial expressions. Dima laughing hard and crazy."] ] },
 
-  { title:"Digging deeper", frame:"A world map on the board, pins and string running to bookstores everywhere.",
+  { title:"Digging deeper", clip:[37,57], frame:"A world map on the board, pins and string running to bookstores everywhere.",
     beats:[
       ["CHARLIE","So I say to myself I got to find this guy, I got to go up to our bookstore, I got to catch him in the act or he's never gonna get it. He is gonna keep coming back here. So I do some digging. Turns out..."],
       ["CHARLIE","SAM ALTMAN IS DOING THIS ACROSS THE WORLD. He just happens to hate our book store a lot."],
       ["CHARLIE","So I decided, Oh, shit, buddy, I got to dig a little deeper. Why us, specifically?! You gotta be kidding me!"] ] },
 
-  { title:"Carol from HR", frame:"Charlie's eye at a door left open a crack; through it, two people far too close together.",
+  { title:"Carol from HR", clip:[57,82], frame:"Charlie's eye at a door left open a crack; through it, two people far too close together.",
     wear:{ "CAROL":"Blazer, blouse, badge. At her desk in the HR office.", "SAM":"Same grey sweater, leaning on her desk." },
     beats:[
       ["CHARLIE","Come to find out. Sam was talking to Carol from HR."],
@@ -136,10 +140,10 @@ const scenes = [
       ["CHARLIE","I think Carol turned him."],
       ["CHARLIE","So I talk to Carol. She broke up with Sam 2 weeks ago. That's when this all started."] ] },
 
-  { title:"The plan", frame:"Mac with a hand up, taking over the board, drawing an arrow from Mary to Sam.",
+  { title:"The plan", clip:[82,93], frame:"Mac with a hand up, taking over the board, drawing an arrow from Mary to Sam.",
     beats:[ ["MAC","OK, Charlie, I'm gonna have to stop you right there. This is the plan. We need Mary get back with Sam. She needs to honey pot Sam. Those Chinese spies did it to Jensen at Nvidia, it can't be that crazy."] ] },
 
-  { title:"Already lost", frame:"Charlie calm with his coffee; Mac's face falling as it lands.",
+  { title:"Already lost", clip:[93,109], frame:"Charlie calm with his coffee; Mac's face falling as it lands.",
     beats:[
       ["CHARLIE","Well, calm down because here's one thing that's not gonna happen."],
       ["MAC","What?"],
@@ -149,7 +153,7 @@ const scenes = [
       ["MAC","We've lost the bookstore?"],
       ["CHARLIE","Yeah, about three days ago, we got a message in the mail."] ] },
 
-  { title:"The sponsor turn", frame:"Both turning to the camera; one talking, the other dancing behind him.",
+  { title:"The sponsor turn", clip:[109,123], frame:"Both turning to the camera; one talking, the other dancing behind him.",
     beats:[
       ["MAC","If we've lost our jobs, that means we really need to make some brand deals. Should we announce the sponsor of this video?"],
       ["CHARLIE","Yes but settle down with another cup of coffee."],
@@ -172,6 +176,8 @@ const scenes = [
       ["CAROL","Comment “read” for your 7 day free trial to ReadMaxxing today"] ] }
 ];
 
+const VIDEO = "1NBfZcNU4O0";
+const fmt = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
 
 const castBox = document.getElementById("cast");
@@ -202,6 +208,20 @@ scenes.forEach((s, i) => {
   const frame = el("div","frame");
   if (s.image) { const im = el("img"); im.src = s.image; im.alt = s.frame; frame.append(im); } else { frame.textContent = "Picture: " + s.frame; }
   side.append(frame);
+  if (s.clip) {
+    const b = el("button","play","Play this moment in the original (" + fmt(s.clip[0]) + " to " + fmt(s.clip[1]) + ")");
+    b.onclick = () => {
+      const f = el("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + VIDEO + "?start=" + s.clip[0] + "&end=" + s.clip[1] + "&autoplay=1&rel=0";
+      f.allow = "autoplay; encrypted-media";
+      f.allowFullscreen = true;
+      f.title = "Original scene, " + s.title;
+      frame.textContent = "";
+      frame.style.padding = "0";
+      frame.append(f);
+    };
+    side.append(b);
+  }
   if (s.wear) Object.entries(s.wear).forEach(([who, text]) => { const w = el("div","wear"); w.append(el("b","",who + ": "), document.createTextNode(text)); side.append(w); });
   card.append(left, side);
   sceneBox.append(card);
