@@ -62,6 +62,13 @@
   .plain { margin:8px 0 0 20px; }
   .plain li { margin-bottom:6px; }
   .photo:has(img) { padding:0; }
+  .also { color:var(--blue); font-size:.88em; font-weight:600; margin-top:2px; }
+  .person { display:flex; flex-direction:column; }
+  .photo { position:relative; flex:none; width:100%; }
+  .photo img { position:absolute; inset:0; }
+  .pbody { flex:1; display:flex; flex-direction:column; }
+  #cast .pbody .play { margin-top:auto; }
+  #cast .pbody > :nth-last-child(2) { margin-bottom:14px; }
   #crew { grid-template-columns:repeat(auto-fill,minmax(220px,260px)); }
   .photo img { object-position:center 25%; }
   @media (max-width:760px) {
@@ -75,8 +82,10 @@
     #crew .actor { font-size:1em; margin-bottom:0; }
     #cast .pbody { padding:10px 10px 12px; }
     #cast .pbody .label, #cast .pbody p { display:none; }
-    #cast .actor { font-size:1em; margin-bottom:0; }
-    #cast .play { font-size:.85em; padding:10px 6px; margin-top:10px; }
+    #cast .actor { font-size:1em; }
+    #cast .actor:has(+ .also) { margin-bottom:0; }
+    #cast .play { font-size:.85em; padding:10px 6px; }
+    #cast .actor, #cast .also { margin-bottom:10px; }
     .frame.empty { aspect-ratio:auto; }
     .rundown { padding:16px; }
     .inspo img { width:100%; }
@@ -99,6 +108,10 @@
     <div class="person">
       <div class="photo" id="director-photo">Photo to come</div>
       <div class="pbody"><div class="role">DIRECTOR</div><div class="actor">Richard Haubrich</div></div>
+    </div>
+    <div class="person">
+      <div class="photo"><img src="photos/david.jpg" alt="David"></div>
+      <div class="pbody"><div class="role">CO-DIRECTOR</div><div class="actor">David</div><div class="also">Also plays Charlie</div></div>
     </div>
   </div>
 
@@ -139,7 +152,7 @@ const cast = [
   { key:"MAC", role:"MAC", actor:"John Sentell", photo:"photos/john-sentell.jpg",
     demeanor:"Wound tight from the first frame. He bursts in mid panic and stays loud, fast and breathless. He is the one who reacts: every reveal from Charlie hits him like news of a death. He calms down only when he gets to pitch the plan, and by the sponsor read he is a confident salesman.",
     wear:"Office clothes that started the day neat: button-up shirt, tie pulled loose, dark trousers. Shirt half untucked, a little sweaty." },
-  { key:"CHARLIE", role:"CHARLIE", actor:"David", photo:"photos/david.jpg",
+  { key:"CHARLIE", role:"CHARLIE", actor:"David", also:"Also co-director", photo:"photos/david.jpg",
     demeanor:"Has not slept. Dead certain, proud of his detective work, building speed with every sentence. He jabs at the board, never doubts himself, and delivers the worst news (the bookstore is already gone) as if it were good news.",
     wear:"Rumpled short-sleeve shirt and loose tie, sleeves and collar a mess, coffee in one hand, a marker or papers in the other. Looks like he has lived in this room for days." },
   { key:"CAROL", role:"CAROL, from HR", actor:"Mary Molidor", photo:"photos/mary.jpg",
@@ -245,7 +258,9 @@ cast.forEach(p => {
   const photo = el("div","photo");
   if (p.photo) { const i = el("img"); i.src = p.photo; i.alt = p.actor; photo.append(i); } else { photo.textContent = "Photo to come"; }
   const body = el("div","pbody");
-  body.append(el("div","role",p.role), el("div","actor",p.actor), el("div","label","Demeanor"), el("p","",p.demeanor), el("div","label","What to wear"), el("p","",p.wear));
+  body.append(el("div","role",p.role), el("div","actor",p.actor));
+  if (p.also) body.append(el("div","also",p.also));
+  body.append( el("div","label","Demeanor"), el("p","",p.demeanor), el("div","label","What to wear"), el("p","",p.wear));
   const open = el("button","play","See my lines and shot list");
   open.onclick = () => openRundown(p);
   body.append(open);
